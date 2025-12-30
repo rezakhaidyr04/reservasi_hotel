@@ -1,0 +1,42 @@
+@extends('layouts.auth')
+
+@section('title', 'Reset Password')
+
+@section('content')
+<h2 class="font-display text-2xl font-bold text-hotel-dark text-center mb-6">Reset Password</h2>
+
+@if ($errors->any())
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+        <ul class="list-disc list-inside">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+<form method="POST" action="{{ route('password.update') }}">
+    @csrf
+    
+    <input type="hidden" name="token" value="{{ $request->route('token') }}">
+    
+    <div class="mb-4">
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+        <input type="email" name="email" id="email" value="{{ old('email', $request->email) }}" required autofocus class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-hotel-gold focus:border-hotel-gold">
+    </div>
+    
+    <div class="mb-4">
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password Baru</label>
+        <input type="password" name="password" id="password" required class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-hotel-gold focus:border-hotel-gold" placeholder="Minimal 8 karakter">
+    </div>
+    
+    <div class="mb-6">
+        <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password</label>
+        <input type="password" name="password_confirmation" id="password_confirmation" required class="w-full border border-gray-300 rounded-md px-4 py-2 focus:ring-hotel-gold focus:border-hotel-gold" placeholder="Ulangi password">
+    </div>
+    
+    <button type="submit" class="w-full bg-hotel-gold text-white py-3 rounded-md font-semibold hover:bg-yellow-600 transition">
+        <i class="fas fa-key mr-2"></i> Reset Password
+    </button>
+</form>
+@endsection
